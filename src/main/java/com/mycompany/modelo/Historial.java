@@ -4,30 +4,31 @@
  */
 package com.mycompany.modelo;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author PC06
  */
 public class Historial {
-    private int numHistoria;
+    private Long numHistorial;
     private String descripcion;
     private Long idPaciente;
-    private Long idHistorialAlergia;
-    
+    private ArrayList<Alergia> alergias = new ArrayList<>(); // Puede ser 0
 
     public Historial(){}
     
-    public Historial(int numHistoria, String descripcion) {
-        this.numHistoria = numHistoria;
+    public Historial(Long numHistorial, String descripcion) {
+        this.numHistorial = numHistorial;
         this.descripcion = descripcion;
     }
 
-    public int getNumHistoria() {
-        return numHistoria;
+    public Long getNumHistorial() {
+        return numHistorial;
     }
 
-    public void setNumHistoria(int numHistoria) {
-        this.numHistoria = numHistoria;
+    public void setNumHistorial(Long numHistorial) {
+        this.numHistorial = numHistorial;
     }
 
     public String getDescripcion() {
@@ -46,21 +47,16 @@ public class Historial {
         this.idPaciente = idPaciente;
     }
 
-    public Long getIdHistorialAlergia() {
-        return idHistorialAlergia;
+    public ArrayList<Alergia> getAlergias() {
+        return alergias;
     }
 
-    public void setIdHistorialAlergia(Long idHistorialAlergia) {
-        this.idHistorialAlergia = idHistorialAlergia;
+    public void setAlergias(ArrayList<Alergia> alergias) {
+        this.alergias = alergias;
     }
 
     @Override
     public String toString() {
-        return "Historial{" + "numHistoria=" + numHistoria + ", descripcion=" + descripcion + ", idPaciente=" + idPaciente + ", idHistorialAlergia=" + idHistorialAlergia + '}';
+        return "Historial{" + "numHistorial=" + numHistorial + ", descripcion=" + descripcion + ", idPaciente=" + idPaciente + ", alergias=" + alergias + '}';
     }
-
-    
-    
-    
-    
 }

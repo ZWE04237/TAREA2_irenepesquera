@@ -30,10 +30,8 @@ public class Enfermeria extends Empleado{
 
     @Override
     public String toString() {
-        return "Enfermeria{" + "categoria=" + categoria + '}';
+        return "Enfermeria{" + super.toString() + ", categoria=" + categoria + '}';
     }
 
-    
-    
-    
+
 }

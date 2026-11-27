@@ -56,7 +56,9 @@ public class Alergia implements Serializable{
         this.idHistorialAlergia = idHistorialAlergia;
     }
 
-    
-    
-    
+    @Override
+    public String toString() {
+        return "Alergia{" + "id=" + id + ", nombre=" + nombre + ", medicamento=" + medicamento + ", idHistorialAlergia=" + idHistorialAlergia + '}';
+    }
+
 }

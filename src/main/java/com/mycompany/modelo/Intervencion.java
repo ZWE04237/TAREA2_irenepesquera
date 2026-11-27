@@ -5,6 +5,7 @@
 package com.mycompany.modelo;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -14,10 +15,10 @@ import java.util.Set;
 public class Intervencion extends Cita{
     private int duracion; //minutos
     private Long idEnfermero; // siempre 1
-    private Set<Long> idCirujanos; // 1 o 2
+    private Set<Long> idCirujanos = new HashSet<>(); // 1 o 2
 
     public Intervencion(){}
-    
+
     public Intervencion(Long id, LocalDateTime fechaHora, String anotaciones, int duracion) {
         super(id, fechaHora, anotaciones);
         this.duracion = duracion;
@@ -31,11 +32,24 @@ public class Intervencion extends Cita{
         this.duracion = duracion;
     }
 
+    public Long getIdEnfermero() {
+        return idEnfermero;
+    }
+
+    public void setIdEnfermero(Long idEnfermero) {
+        this.idEnfermero = idEnfermero;
+    }
+
+    public Set<Long> getIdCirujanos() {
+        return idCirujanos;
+    }
+
+    public void setIdCirujanos(Set<Long> idCirujanos) {
+        this.idCirujanos = idCirujanos;
+    }
+
     @Override
     public String toString() {
-        return "Intervencion{" + "duracion=" + duracion + '}';
+        return "Intervencion{" + super.toString() + ", duracion=" + duracion + ", idEnfermero=" + idEnfermero + ", idCirujanos=" + idCirujanos + '}';
     }
-    
-    
-    
 }

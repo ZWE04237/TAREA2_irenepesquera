@@ -11,12 +11,24 @@ import java.time.LocalDateTime;
  * @author PC06
  */
 public class Revision extends Cita{
+    private Long idEnfermero; // anotación
 
     public Revision(){}
-    
+
     public Revision(Long id, LocalDateTime fechaHora, String anotaciones) {
         super(id, fechaHora, anotaciones);
     }
 
-    
+    public Long getIdEnfermero() {
+        return idEnfermero;
+    }
+
+    public void setIdEnfermero(Long idEnfermero) {
+        this.idEnfermero = idEnfermero;
+    }
+
+    @Override
+    public String toString() {
+        return "Revision{" + super.toString() + ", idEnfermero=" + idEnfermero + '}';
+    }
 }

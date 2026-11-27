@@ -10,7 +10,7 @@ package com.mycompany.modelo;
  */
 public class SesionUsuario {
     public enum TipoUsuario{
-        ENFERMERIA, SECRETARIADO, CIRUJANO
+        ENFERMERIA, SECRETARIADO, CIRUJANO, ADMIN
     }
     
     private String username;

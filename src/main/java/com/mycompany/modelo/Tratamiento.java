@@ -60,6 +60,14 @@ public class Tratamiento {
         this.consentimiento = consentimiento;
     }
 
+    public Long getIdPaciente() {
+        return idPaciente;
+    }
+
+    public void setIdPaciente(Long idPaciente) {
+        this.idPaciente = idPaciente;
+    }
+
     public ArrayList<Cita> getCitas() {
         return citas;
     }

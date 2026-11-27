@@ -15,10 +15,11 @@ public abstract class Cita {
     protected Long id;
     protected LocalDateTime fechaHora;
     protected String anotaciones;
-    DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/mm/yyyy HH:MM");
+    protected Long idTratamiento;
+    public static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public Cita(){}
-    
+
     public Cita(Long id, LocalDateTime fechaHora, String anotaciones) {
         this.id = id;
         this.fechaHora = fechaHora;
@@ -49,19 +50,20 @@ public abstract class Cita {
         this.anotaciones = anotaciones;
     }
 
-    public DateTimeFormatter getFormato() {
-        return formato;
+    public Long getIdTratamiento() {
+        return idTratamiento;
     }
 
-    public void setFormato(DateTimeFormatter formato) {
-        this.formato = formato;
+    public void setIdTratamiento(Long idTratamiento) {
+        this.idTratamiento = idTratamiento;
+    }
+
+    public String getFechaHoraFormateada() {
+        return fechaHora == null ? "" : fechaHora.format(FORMATO);
     }
 
     @Override
     public String toString() {
-        return "Cita{" + "id=" + id + ", fechaHora=" + fechaHora + ", anotaciones=" + anotaciones + ", formato=" + formato + '}';
+        return "Cita{" + "id=" + id + ", fechaHora=" + getFechaHoraFormateada() + ", anotaciones=" + anotaciones + ", idTratamiento=" + idTratamiento + '}';
     }
-    
-    
-    
 }

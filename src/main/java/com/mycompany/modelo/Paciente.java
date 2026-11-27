@@ -21,6 +21,7 @@ public class Paciente {
     private String nifnie;
     private Set<Tratamiento> tratamientos;
     private Long idHistorial;
+    private Historial historial; // historial propio del paciente (1 a 1)
     
     public Paciente(){}
 
@@ -98,6 +99,14 @@ public class Paciente {
         this.idHistorial = idHistorial;
     }
 
+    public Historial getHistorial() {
+        return historial;
+    }
+
+    public void setHistorial(Historial historial) {
+        this.historial = historial;
+    }
+
     public Set<Tratamiento> getTratamientos() {
         return tratamientos;
     }
@@ -110,7 +119,7 @@ public class Paciente {
 
     @Override
     public String toString() {
-        return "Paciente{" + "id=" + id + ", nombre=" + nombre + ", fechaNac=" + fechaNac + ", telefono=" + telefono + ", email=" + email + ", direccion=" + direccion + ", nifnie=" + nifnie + ", tratamientos=" + tratamientos +'}';
+        return "Paciente{" + "id=" + id + ", nombre=" + nombre + ", fechaNac=" + fechaNac + ", telefono=" + telefono + ", email=" + email + ", direccion=" + direccion + ", nifnie=" + nifnie + ", historial=" + historial + ", tratamientos=" + tratamientos +'}';
     }
 
     

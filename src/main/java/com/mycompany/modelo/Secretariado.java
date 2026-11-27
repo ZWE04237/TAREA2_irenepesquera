@@ -28,7 +28,7 @@ public class Secretariado extends Empleado{
 
     @Override
     public String toString() {
-        return "Secretariado{" + "aniosExperiencia=" + aniosExperiencia + '}';
+        return "Secretariado{" + super.toString() + ", aniosExperiencia=" + aniosExperiencia + '}';
     }
     
     

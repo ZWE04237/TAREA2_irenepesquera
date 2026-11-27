@@ -17,11 +17,12 @@ public abstract class Empleado {
     protected String email;
     protected String nifnie;
     protected String direccion;
+    protected String usuario;
+    protected String password;
 
     public Empleado(){}
     
     public Empleado(String nombre, String apellidos, String telefono, String email, String nifnie, String direccion) {
-        this.id = id;
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.telefono = telefono;
@@ -86,9 +87,25 @@ public abstract class Empleado {
         this.direccion = direccion;
     }
 
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     @Override
     public String toString() {
-        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", telefono=" + telefono + ", email=" + email + ", nifnie=" + nifnie + ", direccion=" + direccion + '}';
+        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", telefono=" + telefono + ", email=" + email + ", nifnie=" + nifnie + ", direccion=" + direccion + ", usuario=" + usuario + '}';
     }
     
     
