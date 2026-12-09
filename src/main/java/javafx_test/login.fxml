@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<StackPane prefHeight="760.0" prefWidth="1200.0" style="-fx-background-color: #E8F6F3;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafx_test.LoginController">
+   <children>
+      <AnchorPane mouseTransparent="true" pickOnBounds="false">
+         <children>
+            <Circle opacity="0.85" radius="210.0" stroke="TRANSPARENT" AnchorPane.leftAnchor="-90.0" AnchorPane.topAnchor="-150.0">
+               <fill>
+                  <LinearGradient endX="1.0" endY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.169" green="0.702" blue="0.659" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.043" green="0.310" blue="0.298" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Circle>
+            <Circle opacity="0.7" radius="130.0" stroke="TRANSPARENT" AnchorPane.rightAnchor="-40.0" AnchorPane.topAnchor="-70.0">
+               <fill>
+                  <LinearGradient endX="0.0" endY="1.0" startX="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.561" green="0.867" blue="0.835" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.102" green="0.620" blue="0.584" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Circle>
+         </children>
+      </AnchorPane>
+
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="520.0" spacing="10.0" style="-fx-background-color: #F7FDFC; -fx-background-radius: 28; -fx-border-color: #DCEFEC; -fx-border-radius: 28;" StackPane.alignment="CENTER">
+         <children>
+            <Label text="Iniciar sesión" textFill="#0b3d3a">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+            </Label>
+
+            <Label text="Nombre de usuario:" textFill="#0b3d3a">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="68.0" spacing="14.0" style="-fx-background-color: white; -fx-background-radius: 18; -fx-border-color: #D3ECE8; -fx-border-radius: 18; -fx-border-width: 1.2;">
+               <children>
+                  <TextField fx:id="txtEmail" promptText="Tu nombre" style="-fx-background-color: transparent; -fx-text-fill: #0B3D3A; -fx-prompt-text-fill: #9AB3B0;" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </TextField>
+               </children>
+               <padding>
+                  <Insets left="18.0" right="18.0" />
+               </padding>
+            </HBox>
+
+            <Label text="Contraseña:" textFill="#0b3d3a">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="12.0" />
+               </VBox.margin>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="68.0" spacing="14.0" style="-fx-background-color: white; -fx-background-radius: 18; -fx-border-color: #D3ECE8; -fx-border-radius: 18; -fx-border-width: 1.2;">
+               <children>
+                  <PasswordField fx:id="pswContrasenia" promptText="Tu contraseña" style="-fx-background-color: transparent; -fx-text-fill: #0B3D3A; -fx-prompt-text-fill: #9AB3B0;" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </PasswordField>
+               </children>
+               <padding>
+                  <Insets left="18.0" right="18.0" />
+               </padding>
+            </HBox>
+
+            <Button fx:id="btnLogin" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#iniciarSesion" prefHeight="76.0" style="-fx-background-color: #0B4F4C; -fx-background-radius: 20; -fx-cursor: hand;" text="Iniciar sesión  →" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+               <effect>
+                  <DropShadow height="30.0" offsetY="6.0" radius="14.5" width="30.0">
+                     <color>
+                        <Color red="0.043" green="0.310" blue="0.298" opacity="0.3" />
+                     </color>
+                  </DropShadow>
+               </effect>
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="40.0" left="44.0" right="44.0" top="44.0" />
+         </padding>
+         <effect>
+            <DropShadow height="60.0" offsetY="14.0" radius="29.5" width="60.0">
+               <color>
+                  <Color red="0.043" green="0.310" blue="0.298" opacity="0.12" />
+               </color>
+            </DropShadow>
+         </effect>
+      </VBox>
+   </children>
+</StackPane>
