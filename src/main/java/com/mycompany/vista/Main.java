@@ -8,11 +8,13 @@ import com.mycompany.modelo.SesionUsuario;
 import com.mycompany.servicios.AutenticacionServicio;
 import java.io.IOException;
 import java.sql.SQLException;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * 
  * @author PC06
  */
+@SpringBootApplication
 public class Main {
     static int opcion = -1;
 

@@ -4,10 +4,16 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
 /**
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "secretariado")
 public class Secretariado extends Empleado{
     private int aniosExperiencia;
 

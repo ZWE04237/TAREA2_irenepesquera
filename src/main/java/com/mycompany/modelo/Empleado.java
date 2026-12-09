@@ -4,20 +4,43 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /**
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "empleado")
 public abstract class Empleado {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", updatable = false, nullable = false)
     protected Long id;
+    
     protected String nombre;
+    
     protected String apellidos;
+    
     protected String telefono;
+    
     protected String email;
+    
+    @Column(unique=true)
     protected String nifnie;
+    
     protected String direccion;
+    
+    @Column(unique=true)
     protected String usuario;
+    
     protected String password;
 
     public Empleado(){}

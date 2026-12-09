@@ -4,6 +4,12 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -11,7 +17,13 @@ import java.time.format.DateTimeFormatter;
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "cita")
 public abstract class Cita {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", updatable = false, nullable = false)
     protected Long id;
     protected LocalDateTime fechaHora;
     protected String anotaciones;

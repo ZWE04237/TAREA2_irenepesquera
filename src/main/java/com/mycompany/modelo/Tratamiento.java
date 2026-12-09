@@ -4,6 +4,8 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -11,6 +13,9 @@ import java.util.ArrayList;
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "tratamiento")
 public class Tratamiento {
     private Long id;
     private String nombre;

@@ -4,12 +4,17 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 /**
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "revision")
 public class Revision extends Cita{
     private Long idEnfermero; // anotación
 

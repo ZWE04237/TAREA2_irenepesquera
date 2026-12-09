@@ -4,13 +4,25 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.util.ArrayList;
 
 /**
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "historial")
 public class Historial {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "num_historial", updatable = false, nullable = false)
     private Long numHistorial;
     private String descripcion;
     private Long idPaciente;

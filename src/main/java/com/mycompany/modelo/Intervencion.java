@@ -4,6 +4,8 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -12,6 +14,9 @@ import java.util.Set;
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "intervencion")
 public class Intervencion extends Cita{
     private int duracion; //minutos
     private Long idEnfermero; // siempre 1

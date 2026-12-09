@@ -4,12 +4,17 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.util.ArrayList;
 
 /**
  *
  * @author PC06
  */
+
+@Entity
+@Table(name = "cirujano")
 public class Cirujano extends Empleado{
     private ArrayList<Especialidades> especialidades;
 
