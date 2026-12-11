@@ -9,9 +9,9 @@ CREATE TABLE especialidad (
     CONSTRAINT uq_especialidad_nombre UNIQUE (nombre)
 );
 
-INSERT INTO especialidad (id, nombre) VALUES
-(1, 'Odontología'), (2, 'Fisioterapia'), (3, 'Ginecología'), (4, 'Cirugía plástica'),
-(5, 'Digestivo'), (6, 'Cirugía pediátrica'), (7, 'Radiología'), (8, 'Geriatría');
+--INSERT INTO especialidad (id, nombre) VALUES
+--(1, 'Odontología'), (2, 'Fisioterapia'), (3, 'Ginecología'), (4, 'Cirugía plástica'),
+--(5, 'Digestivo'), (6, 'Cirugía pediátrica'), (7, 'Radiología'), (8, 'Geriatría');
 
 CREATE TABLE empleado (
     id BIGINT NOT NULL AUTO_INCREMENT,

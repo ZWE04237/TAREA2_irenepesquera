@@ -9,6 +9,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.Set;
@@ -25,15 +27,32 @@ public class Paciente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
+    
+    @Column(nullable = false, length = 100)
     private String nombre;
+    
+    @Column(name = "fecha_nac", nullable = false)
     private LocalDate fechaNac;
+    
+    @Column(nullable = false, length = 15)
     private String telefono;
+    
+    @Column(nullable = false, length = 70)
     private String email;
+    
+    @Column(nullable = false, length = 100)
     private String direccion;
+    
+    @Column(unique = true, nullable = false, length = 9)
     private String nifnie;
+    
+    @OneToMany(mappedBy = "paciente")
     private Set<Tratamiento> tratamientos;
+    
     private Long idHistorial;
-    private Historial historial; // historial propio del paciente (1 a 1)
+    
+    @OneToOne(mappedBy = "paciente")
+    private Historial historial;
     
     public Paciente(){}
 

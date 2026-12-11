@@ -4,6 +4,7 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -15,6 +16,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "secretariado")
 public class Secretariado extends Empleado{
+    @Column(name = "anios_experiencia", nullable = false)
     private int aniosExperiencia;
 
     public Secretariado(){}

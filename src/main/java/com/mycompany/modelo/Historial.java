@@ -9,6 +9,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 
@@ -24,9 +26,18 @@ public class Historial {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "num_historial", updatable = false, nullable = false)
     private Long numHistorial;
+    
+    @Column(nullable = false, length = 500)
     private String descripcion;
+    
+    @Column(name = "id_paciente", nullable = false, unique = true)
     private Long idPaciente;
-    private ArrayList<Alergia> alergias = new ArrayList<>(); // Puede ser 0
+
+    @OneToOne
+    @JoinColumn(name = "id_paciente", insertable = false, updatable = false)
+    private Paciente paciente;
+    
+    private ArrayList<Alergia> alergias = new ArrayList<>();
 
     public Historial(){}
     
@@ -57,6 +68,14 @@ public class Historial {
 
     public void setIdPaciente(Long idPaciente) {
         this.idPaciente = idPaciente;
+    }
+
+    public Paciente getPaciente() {
+        return paciente;
+    }
+
+    public void setPaciente(Paciente paciente) {
+        this.paciente = paciente;
     }
 
     public ArrayList<Alergia> getAlergias() {

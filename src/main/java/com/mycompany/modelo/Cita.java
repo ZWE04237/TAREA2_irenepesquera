@@ -9,6 +9,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -25,9 +27,20 @@ public abstract class Cita {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false, nullable = false)
     protected Long id;
+    
+    @Column(name = "fecha_hora", nullable = false)
     protected LocalDateTime fechaHora;
+    
+    @Column(columnDefinition = "TEXT") //si no, asigna por defecto varchar(255)
     protected String anotaciones;
+    
+    @Column(name = "id_tratamiento", nullable = false)
     protected Long idTratamiento;
+
+    @ManyToOne
+    @JoinColumn(name = "id_tratamiento", insertable = false, updatable = false)
+    protected Tratamiento tratamiento;
+    
     public static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public Cita(){}
@@ -68,6 +81,14 @@ public abstract class Cita {
 
     public void setIdTratamiento(Long idTratamiento) {
         this.idTratamiento = idTratamiento;
+    }
+
+    public Tratamiento getTratamiento() {
+        return tratamiento;
+    }
+
+    public void setTratamiento(Tratamiento tratamiento) {
+        this.tratamiento = tratamiento;
     }
 
     public String getFechaHoraFormateada() {

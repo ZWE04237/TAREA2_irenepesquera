@@ -4,10 +4,18 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -17,12 +25,29 @@ import java.util.ArrayList;
 @Entity
 @Table(name = "tratamiento")
 public class Tratamiento {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", updatable = false, nullable = false)
     private Long id;
+    
+    @Column(nullable = false, length = 50)
     private String nombre;
+    
+    @Column(name = "fecha_inicio", nullable = false)
     private LocalDate fechaIni = LocalDate.now();
+    
+    @Column(nullable = false)
     private boolean consentimiento = false; 
+    
+    @Column(name = "id_paciente", nullable = false)
     private Long idPaciente;
-    private ArrayList<Cita> citas;
+
+    @ManyToOne
+    @JoinColumn(name = "id_paciente", insertable = false, updatable = false)
+    private Paciente paciente;
+    
+    @OneToMany(mappedBy = "tratamiento")
+    private List<Cita> citas;
 
     public Tratamiento(){}
     
@@ -73,11 +98,19 @@ public class Tratamiento {
         this.idPaciente = idPaciente;
     }
 
-    public ArrayList<Cita> getCitas() {
+    public Paciente getPaciente() {
+        return paciente;
+    }
+
+    public void setPaciente(Paciente paciente) {
+        this.paciente = paciente;
+    }
+
+    public List<Cita> getCitas() {
         return citas;
     }
 
-    public void setCitas(ArrayList<Cita> citas) {
+    public void setCitas(List<Cita> citas) {
         this.citas = citas;
     }
 

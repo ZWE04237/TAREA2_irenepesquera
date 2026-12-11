@@ -4,6 +4,7 @@
  */
 package com.mycompany.modelo;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
@@ -18,8 +19,12 @@ import java.util.Set;
 @Entity
 @Table(name = "intervencion")
 public class Intervencion extends Cita{
+    @Column(nullable = false)
     private int duracion; //minutos
+    
+    @Column(name = "id_enfermero", nullable = false)
     private Long idEnfermero; // siempre 1
+    
     private Set<Long> idCirujanos = new HashSet<>(); // 1 o 2
 
     public Intervencion(){}

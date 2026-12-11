@@ -23,7 +23,11 @@ public class HistorialAlergia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_historial_alergia", updatable = false, nullable = false)
     private Long idHistorialAlergia;
+    
+    @Column(name = "id_historial", nullable = false)
     private Long idHistorial;
+    
+    @Column(name = "id_alergia", nullable = false)
     private Long idAlergia;
 
     public HistorialAlergia(Long idHistorialAlergia, Long idHistorial, Long idAlergia) {

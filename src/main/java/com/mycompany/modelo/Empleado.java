@@ -25,22 +25,28 @@ public abstract class Empleado {
     @Column(name = "id", updatable = false, nullable = false)
     protected Long id;
     
+    @Column(nullable = false, length = 20)
     protected String nombre;
     
+    @Column(nullable = false, length = 50)
     protected String apellidos;
     
+    @Column(nullable = false, length = 15)
     protected String telefono;
     
+    @Column(nullable = false, length = 70)
     protected String email;
     
-    @Column(unique=true)
+    @Column(unique = true, nullable = false, length = 9)
     protected String nifnie;
     
+    @Column(nullable = false, length = 100)
     protected String direccion;
     
-    @Column(unique=true)
+    @Column(unique = true, nullable = false, length = 50)
     protected String usuario;
     
+    @Column(nullable = false, length = 50)
     protected String password;
 
     public Empleado(){}
